@@ -1,13 +1,12 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '../components/Hero'
-import { ServiceIcon } from '../components/ServiceIcons'
+import { ServiceIcon, InstagramIcon, WhatsAppIcon } from '../components/ServiceIcons'
 import BasicServicesGrid from '../components/BasicServicesGrid'
 import WorksGallery from '../components/WorksGallery'
 import BrandStrip from '../components/BrandStrip'
 import BeforeAfterSlider from '../components/BeforeAfterSlider'
 import FaqSection from '../components/FaqSection'
-import LocationMap from '../components/LocationMap'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import {
   BUSINESS_INFO,
@@ -78,6 +77,9 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className="igHandlePill"
                   >
+                    <span className="igHandleIcon" aria-hidden="true">
+                      <InstagramIcon size={20} />
+                    </span>
                     <span>{BUSINESS_INFO.instagramHandle}</span>
                     <span>↗</span>
                   </a>
@@ -110,6 +112,29 @@ export default function Home() {
       {/* Comparador Antes y Después arriba para acceso rápido desde móvil */}
       <BeforeAfterSlider />
 
+      {/* Proceso en 4 pasos */}
+      <section className="procesoSection">
+        <div className="container">
+          <div className="reveal sectionHeader">
+            <span className="eyebrow">¿Cómo trabajamos?</span>
+            <h2 className="sectionTitleCenter">Proceso de Atención</h2>
+          </div>
+
+          <div className="procesoGrid">
+            {WORK_PROCESS.map((item, idx) => (
+              <div
+                key={item.num}
+                className={`procesoItem reveal delay-${idx + 1}`}
+              >
+                <span className="procesoNum">{item.num}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Las 3 Líneas de Equipos */}
       <section className="servicesSection">
         <div className="container">
@@ -123,7 +148,7 @@ export default function Home() {
           <div className="servicesGrid">
             {MAIN_CATEGORIES.map((cat, idx) => (
               <Link
-                to="/servicios"
+                to={`/servicios?categoria=${cat.id}`}
                 key={cat.id}
                 className="serviceCard reveal"
                 style={{ transitionDelay: `${idx * 120}ms` }}
@@ -178,34 +203,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Proceso en 4 pasos */}
-      <section className="procesoSection">
-        <div className="container">
-          <div className="reveal sectionHeader">
-            <span className="eyebrow">¿Cómo trabajamos?</span>
-            <h2 className="sectionTitleCenter">Proceso de Atención</h2>
-          </div>
-
-          <div className="procesoGrid">
-            {WORK_PROCESS.map((item, idx) => (
-              <div
-                key={item.num}
-                className={`procesoItem reveal delay-${idx + 1}`}
-              >
-                <span className="procesoNum">{item.num}</span>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Preguntas Frecuentes */}
       <FaqSection />
-
-      {/* Mapa en Labranza */}
-      <LocationMap />
 
       {/* CTA Final */}
       <section className="ctaSection">
@@ -223,6 +222,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="btnWhite"
             >
+              <WhatsAppIcon size={18} />
               WhatsApp {BUSINESS_INFO.whatsappDisplay} →
             </a>
             <a
@@ -231,6 +231,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="btnOutlineWhite"
             >
+              <InstagramIcon size={18} />
               Instagram {BUSINESS_INFO.instagramHandle}
             </a>
           </div>

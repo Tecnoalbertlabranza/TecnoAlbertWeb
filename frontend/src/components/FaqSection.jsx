@@ -25,13 +25,13 @@ export default function FaqSection() {
           </p>
         </div>
 
-        <div className="faqList">
+        <div className="faqList reveal">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx
             return (
               <div
                 key={item.question}
-                className={`faqItem reveal delay-${(idx % 4) + 1} ${isOpen ? 'open' : ''}`}
+                className={`faqItem ${isOpen ? 'open' : ''}`}
               >
                 <button
                   type="button"

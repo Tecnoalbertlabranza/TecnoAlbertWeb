@@ -30,6 +30,9 @@ export default function BrandStrip() {
             </div>
           ))}
         </div>
+        <span className="brandScrollHint" aria-hidden="true">
+          Desliza para ver más marcas →
+        </span>
       </div>
     </section>
   )

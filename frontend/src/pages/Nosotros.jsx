@@ -35,7 +35,7 @@ export default function Nosotros() {
         badge="Sobre Tecno Albert"
         title="Nuestra Esencia"
         subtitle="Comprometidos con entregar un servicio técnico honesto, prolijo y de alto estándar en Labranza."
-        backgroundImage="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2000"
+        backgroundImage="/images/trabajos/real_tuf_die_espejo.jpg"
         size="medium"
       />
 

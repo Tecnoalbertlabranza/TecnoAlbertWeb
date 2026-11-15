@@ -17,6 +17,12 @@ export default function Hero({
     const el = heroRef.current
     if (!el) return
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion || window.innerWidth <= 768) {
+      el.style.backgroundPositionY = '50%'
+      return
+    }
+
     let rafId = null
     const handleScroll = () => {
       if (rafId) return

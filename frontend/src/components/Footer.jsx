@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { BUSINESS_INFO, getWhatsAppLink } from '../data/siteData'
+import { WhatsAppIcon, InstagramIcon } from './ServiceIcons'
 
 export default function Footer() {
   return (
@@ -44,8 +45,10 @@ export default function Footer() {
                   href={getWhatsAppLink()}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="footerContactLink"
                 >
-                  WhatsApp: {BUSINESS_INFO.whatsappDisplay}
+                  <WhatsAppIcon size={16} />
+                  <span>WhatsApp: {BUSINESS_INFO.whatsappDisplay}</span>
                 </a>
               </li>
               <li>
@@ -53,8 +56,10 @@ export default function Footer() {
                   href={BUSINESS_INFO.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="footerContactLink"
                 >
-                  Instagram: {BUSINESS_INFO.instagramHandle}
+                  <InstagramIcon size={16} />
+                  <span>Instagram: {BUSINESS_INFO.instagramHandle}</span>
                 </a>
               </li>
               <li>Ubicación: {BUSINESS_INFO.location}</li>

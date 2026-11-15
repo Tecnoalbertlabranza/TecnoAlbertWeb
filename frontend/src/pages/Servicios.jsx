@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Hero from '../components/Hero'
 import BasicServicesGrid from '../components/BasicServicesGrid'
 import { useScrollReveal } from '../hooks/useScrollReveal'
@@ -9,7 +10,20 @@ import {
 } from '../data/siteData'
 
 export default function Servicios() {
-  const [activeId, setActiveId] = useState(MAIN_CATEGORIES[0].id)
+  const [searchParams] = useSearchParams()
+  const categoriaParam = searchParams.get('categoria')
+  const isValidCategory = (id) => MAIN_CATEGORIES.some((item) => item.id === id)
+
+  const [activeId, setActiveId] = useState(() =>
+    isValidCategory(categoriaParam) ? categoriaParam : MAIN_CATEGORIES[0].id
+  )
+
+  useEffect(() => {
+    if (isValidCategory(categoriaParam)) {
+      setActiveId(categoriaParam)
+    }
+  }, [categoriaParam])
+
   const current = MAIN_CATEGORIES.find((item) => item.id === activeId)
 
   useScrollReveal([activeId])
@@ -20,7 +34,7 @@ export default function Servicios() {
         badge="Catálogo de Servicios"
         title="Revisión y reparación integral"
         subtitle="Tres grandes áreas de especialidad y un compromiso absoluto: cualquier revisión o arreglo para tu consola, PC de torre o laptop lo realizamos."
-        backgroundImage="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2000"
+        backgroundImage="/images/trabajos/real_pc_torre_gabinete.jpg"
         size="medium"
       />
 
